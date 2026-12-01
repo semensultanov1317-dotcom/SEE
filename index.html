@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Відгукник: NFC-картки для відгуків у Google</title>
+<meta name="description" content="NFC-картки та підставки для швидкого переходу клієнтів до відгуків у Google Картах.">
+<meta name="theme-color" content="#F2F5FA">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;700&display=swap">
 <style>
 :root{
@@ -163,6 +165,7 @@ form{
   background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:22px;
   display:grid;gap:14px;max-width:560px;box-shadow:var(--shadow)
 }
+#quote{grid-column:1/-1;background:color-mix(in srgb,var(--acc) 12%,var(--surf));border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:700;color:var(--ink)}
 label{display:grid;gap:6px;font-weight:500;font-size:14px}
 input,select,textarea{
   background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 12px;
@@ -218,8 +221,8 @@ footer a{color:var(--acc);font-weight:700}
 <div class="hero">
 <div>
   <div class="kicker"><i></i>Без застосунку · одразу в Google</div>
-  <h1>Доторкніться телефоном — і сторінка відгуку Google відкриється</h1>
-  <p>NFC-картки та стійки, які ведуть клієнтів прямо до ваших відгуків у Google Картах. Застосунки не потрібні, також є QR-код.</p>
+  <h1>Піднесіть телефон — і сторінка відгуку в Google відкриється миттєво</h1>
+  <p>NFC-картки та підставки одразу ведуть клієнтів до сторінки відгуку вашого закладу в Google Картах. Застосунок не потрібен, а QR-код стане запасним варіантом.</p>
   <div class="cta">
     <a class="btn" href="#products">Обрати</a>
     <a class="btn ghost" href="#how">Як це працює</a>
@@ -263,9 +266,9 @@ footer a{color:var(--acc);font-weight:700}
 <section id="how">
   <h2 class="reveal">Як це працює</h2>
   <ol class="steps">
-    <li class="reveal"><h3>Клієнт підносить телефон</h3><p>До картки або стійки.</p></li>
-    <li class="reveal"><h3>Відкривається ваша сторінка</h3><p>Сразу форма відгука в Google Картах.</p></li>
-    <li class="reveal"><h3>Він залишає оцінку</h3><p>Вы получаете больше відгуков без напоминаний.</p></li>
+    <li class="reveal"><h3>Клієнт підносить телефон</h3><p>До картки або підставки.</p></li>
+    <li class="reveal"><h3>Відкривається ваша сторінка</h3><p>Одразу форма відгуку в Google Картах.</p></li>
+    <li class="reveal"><h3>Клієнт залишає оцінку</h3><p>Збирайте більше відгуків без зайвих нагадувань.</p></li>
   </ol>
 </section>
 
@@ -278,10 +281,11 @@ footer a{color:var(--acc);font-weight:700}
   <h2 class="reveal">Оформити замовлення</h2>
   <form id="f" class="reveal" novalidate>
     <label>Що замовляєте<select id="pr"></select></label>
-    <label>Кількість<input id="qt" type="number" min="1" value="1"></label>
-    <label>Назва закладу<input id="bn" placeholder="Наприклад, кав’ярня «Літо»"></label>
-    <label>Ссылка на відгукы в Google Картах<input id="gl" placeholder="https://g.page/r/..."></label>
-    <label>Як з вами зв’язатися<input id="ct" placeholder="Телефон або Telegram"></label>
+    <label>Кількість<input id="qt" type="number" min="1" step="1" value="1"></label>
+    <div id="quote" role="status" aria-live="polite">Разом: 800 ₴</div>
+    <label>Назва закладу<input id="bn" maxlength="120" autocomplete="organization" placeholder="Наприклад, кав’ярня «Літо»"></label>
+    <label>Посилання на відгуки в Google Картах<input id="gl" maxlength="500" inputmode="url" placeholder="https://g.page/r/..."></label>
+    <label>Як із вами зв’язатися<input id="ct" maxlength="100" placeholder="Телефон або Telegram"></label>
     <div class="err" id="er" role="alert"></div>
     <button class="btn" type="submit">Сформувати замовлення</button>
   </form>
@@ -297,17 +301,17 @@ footer a{color:var(--acc);font-weight:700}
 
 <section>
   <h2 class="reveal">Поширені запитання</h2>
-  <details class="reveal"><summary>Чи потрібен клієнту застосунок?</summary><p>Нет. Страница відгука открывается в браузере телефона. Современные iPhone и Android поддерживают NFC, а QR-код работает как запасной вариант.</p></details>
-  <details class="reveal"><summary>Куди веде картка?</summary><p>Только на форму відгука вашего заведения в Google Картах. Мы записываем туда вашу ссылку.</p></details>
+  <details class="reveal"><summary>Чи потрібен клієнту застосунок?</summary><p>Ні. Сторінка відгуку відкривається у браузері телефона. Сучасні iPhone та Android підтримують NFC, а QR-код працює як запасний варіант.</p></details>
+  <details class="reveal"><summary>Куди веде картка?</summary><p>Безпосередньо на сторінку відгуку вашого закладу в Google Картах. На картку записується ваше посилання.</p></details>
   <details class="reveal"><summary>Чи можна змінити посилання пізніше?</summary><p>Так, напишіть нам, і ми підкажемо, як перезаписати мітку.</p></details>
 </section>
 
-<footer>Онлайн-оплату не підключено, замовлення приймаємо в Telegram: @nfcseller12.<br><a href="https://claude.ai/artifact/T1UFDHquKebJDncGkDaovg" target="_blank" rel="noopener">Вхід для адміністратора</a></footer>
+<footer>Онлайн-оплату не підключено, замовлення приймаємо в Telegram: @nfcseller12.<br><a href="https://t.me/nfcseller12" target="_blank" rel="noopener noreferrer">Написати нам у Telegram</a></footer>
 </div>
 <script>
 var P=[
 {id:"card",n:"NFC-картка для відгуків",p:800,s:14,d:"Можна покласти біля каси або видавати разом із чеком."},
-{id:"stand",n:"NFC-стойка для відгуков",p:1900,s:1,d:"Стоїть на стійці або столі, її видно здалеку."}];
+{id:"stand",n:"NFC-підставка для відгуків",p:1900,s:1,d:"Стоїть на стійці або столі та добре помітна."}];
 var $=function(i){return document.getElementById(i)};
 function nfc(x,y,c){return '<g fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round"><path class="wave" d="M'+x+' '+(y-8)+'a10 10 0 0 1 0 16"/><path class="wave" d="M'+(x+6)+' '+(y-14)+'a18 18 0 0 1 0 28"/><path class="wave" d="M'+(x+12)+' '+(y-20)+'a26 26 0 0 1 0 40"/></g>'}
 function card(x,y){return '<rect x="'+x+'" y="'+y+'" width="130" height="82" rx="10" fill="#14213D"/>'+nfc(x+88,y+28,"#fff")+'<text x="'+(x+12)+'" y="'+(y+68)+'" fill="#F4B400" font-size="14">★★★★★</text>'}
@@ -318,17 +322,20 @@ if(id=="card")b+=card(35,24);else if(id=="stand")b+=stand(55,14);else if(id=="st
 return b+'</svg>'}
 $("pg").innerHTML=P.map(function(x){return '<div class="pc reveal">'+art(x.id)+'<h3>'+x.n+'</h3><p>'+x.d+'</p><div class="stk">У наявності: '+x.s+' шт.</div><div class="row"><span class="price">'+x.p+' ₴</span><button class="btn" data-id="'+x.id+'">Замовити</button></div></div>'}).join("");
 $("pr").innerHTML=P.map(function(x){return '<option value="'+x.id+'">'+x.n+' — '+x.p+' ₴</option>'}).join("");
+function updateQuote(){var p=P.filter(function(x){return x.id==$("pr").value})[0],q=Math.max(1,parseInt($("qt").value,10)||1);$("qt").max=p.s;$("quote").textContent="Разом: "+(p.p*q)+" ₴"+(q>p.s?" · у наявності лише "+p.s+" шт.":"")}
+$("pr").addEventListener("change",updateQuote);$("qt").addEventListener("input",updateQuote);updateQuote();
+function isGoogleReviewLink(value){try{var u=new URL(value),h=u.hostname.toLowerCase();return u.protocol==="https:"&&["g.page","goo.gl","maps.app.goo.gl","google.com","www.google.com","maps.google.com","search.google.com"].indexOf(h)!==-1}catch(e){return false}}
 document.addEventListener("click",function(e){var i=e.target.dataset&&e.target.dataset.id;if(i){$("pr").value=i;$("order").scrollIntoView({behavior:"smooth"});setTimeout(function(){$("bn").focus()},400)}});
 var busy=false;
-$("tb").onclick=function(){if(busy)return;busy=true;var d=$("demo"),s=$("st"),t=$("pt");d.classList.remove("tap");void d.offsetWidth;d.classList.add("tap");t.textContent="Открылась форма відгука";
+$("tb").onclick=function(){if(busy)return;busy=true;var d=$("demo"),s=$("st"),t=$("pt");d.classList.remove("tap");void d.offsetWidth;d.classList.add("tap");t.textContent="Відкрилася сторінка відгуку";
 var n=0;s.innerHTML="★★★★★";(function go(){n++;s.innerHTML="<b>"+"★".repeat(n)+"</b>"+"★".repeat(5-n);if(n<5)setTimeout(go,260);else{t.textContent="Дякуємо за 5 зірок!";busy=false}})()};
 $("f").onsubmit=function(e){e.preventDefault();var p=P.filter(function(x){return x.id==$("pr").value})[0],q=Math.max(1,parseInt($("qt").value,10)||1),b=$("bn").value.trim(),g=$("gl").value.trim(),c=$("ct").value.trim(),er=$("er");
 if(q>p.s){er.textContent="У наявності лише "+p.s+" шт.";$("qt").focus();return}
 if(!b){er.textContent="Вкажіть назву закладу.";$("bn").focus();return}
-if(!/^https?:\/\/\S+$/.test(g)){er.textContent="Вставьте ссылку на відгукы, она должна начинаться с https://";$("gl").focus();return}
+if(!isGoogleReviewLink(g)){er.textContent="Вставте посилання Google Maps або g.page з https://";$("gl").focus();return}
 if(!c){er.textContent="Вкажіть телефон або Telegram для зв’язку.";$("ct").focus();return}
 er.textContent="";
-var t="Заказ NFC для відгуков Google\nТовар: "+p.n+"\nКількість: "+q+"\nСума: "+(p.p*q)+" ₴\nЗаклад: "+b+"\nСсылка на відгукы: "+g+"\nКонтакт: "+c;
+var t="Замовлення NFC для відгуків Google\nТовар: "+p.n+"\nКількість: "+q+"\nСума: "+(p.p*q)+" ₴\nЗаклад: "+b+"\nПосилання на відгуки: "+g+"\nКонтакт: "+c;
 $("tx").value=t;$("tg").href="https://t.me/nfcseller12?text="+encodeURIComponent(t);$("res").style.display="grid";$("res").scrollIntoView({behavior:"smooth"})};
 $("cp").onclick=function(){var t=$("tx");t.select();var done=function(){$("cp").textContent="Скопійовано";setTimeout(function(){$("cp").textContent="Скопіювати"},1600)};try{navigator.clipboard.writeText(t.value).then(done,function(){if(document.execCommand)document.execCommand("copy");done()})}catch(x){if(document.execCommand)document.execCommand("copy");done()}};
 (function(){var r=document.documentElement,b=$("th");function cur(){return r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}
@@ -347,5 +354,9 @@ b.onclick=function(){var n=cur()=="dark"?"light":"dark";r.dataset.theme=n;try{lo
   nodes.forEach(function(n,i){n.style.animationDelay=(i%4)*80+"ms";io.observe(n)});
 })();
 </script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
